@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+		<ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.0" PrivateAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\BlazorAppWebAssembly1.Shared\BlazorAppWebAssembly1.Shared.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
+	</ItemGroup>
+
+	<!-- https://github.com/dotnet/sdk/issues/50489#issuecomment-3227454983 -->
+	<Target Name="FilterMissingContent" BeforeTargets="ResolveStaticWebAssetsConfiguration">
+		<!-- Identify missing content items -->
+		<ItemGroup>
+			<MissingContent Include="@(Content)" Condition="!Exists('%(Content.FullPath)')" />
+		</ItemGroup>
+
+		<!-- Log missing items (optional) -->
+		<!--<Message Text="Missing content: %(MissingContent.Identity)" Importance="High" Condition="@(MissingContent) != ''" />-->
+		<Error Text="Missing content: %(MissingContent.Identity)" Condition="@(MissingContent) != ''" />
+	</Target>
+</Project>

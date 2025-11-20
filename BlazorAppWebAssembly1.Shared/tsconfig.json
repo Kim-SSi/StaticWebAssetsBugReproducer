@@ -1,0 +1,20 @@
+{
+  "compileOnSave": true,
+  "compilerOptions": {
+    "target": "es6",
+    "noImplicitAny": false,
+    "noEmitOnError": true,
+    "removeComments": true,
+    "inlineSourceMap": false,
+    "inlineSources": false,
+    "sourceMap": true,
+    "outFile": "wwwroot/Repro.CopyToClipboard.js"
+  },
+  "include": [
+    "TypeScript/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "wwwroot"
+  ]
+}

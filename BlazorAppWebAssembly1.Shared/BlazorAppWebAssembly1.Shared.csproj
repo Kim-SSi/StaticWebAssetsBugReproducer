@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<SupportedPlatform Include="browser" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.0" />
+		<PackageReference Include="Microsoft.TypeScript.MSBuild" Version="5.9.3">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<!-- Identify missing content items -->
+	<!-- https://github.com/dotnet/sdk/issues/50489#issuecomment-3227454983 -->
+	<!--
+	<Target Name="FilterMissingContent" BeforeTargets="ResolveStaticWebAssetsConfiguration">
+		<ItemGroup>
+			<MissingContent Include="@(Content)" Condition="!Exists('%(Content.FullPath)')" />
+		</ItemGroup>
+
+		<Error Text="Missing content: %(MissingContent.Identity)" Condition="@(MissingContent) != ''" />
+	</Target>
+	-->
+</Project>
